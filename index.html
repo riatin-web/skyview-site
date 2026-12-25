@@ -4,175 +4,478 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyview Galicia — Fotografía y vídeo aéreo en Galicia</title>
-<meta name="description" content="Skyview Galicia: fotografía y vídeo aéreo en Galicia. Vistas aéreas con entrega directa al WhatsApp. Paquete AirCombo: 12 fotos en alta resolución y un vídeo panorámico 360°.">
+<meta name="description" content="Skyview Galicia: fotografía y vídeo aéreo en Galicia. Vistas aéreas de casas, chalets y entorno residencial, con entrega directa al WhatsApp. Paquete AirCombo: 12 fotos en alta resolución y un vídeo panorámico 360°.">
 <meta name="theme-color" content="#0A1D33">
-<link rel="icon" href="data:image/svg+xml,<svg class="head__mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="46" height="46" role="img" aria-label="Skyview Galicia"><defs><clipPath id="sky-c"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(%23sky-c)"><rect x="0" y="0" width="200" height="200" fill="%23FFFFFF"/><path d="M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22 L 200 0 L 0 0 Z" fill="%230A1D33"/><path d="M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22" fill="none" stroke="%232E6FB7" stroke-width="9"/></g><circle cx="100" cy="100" r="96" fill="none" stroke="%230A1D33" stroke-width="12"/><circle cx="132" cy="128" r="15" fill="%23D9A73C"/></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skyview Galicia — Fotografía y vídeo aéreo en Galicia">
+<meta property="og:description" content="Vistas aéreas de casas, chalets y entorno residencial. Las fotos y los vídeos te llegan directamente al WhatsApp.">
+<meta property="og:image" content="img/hero-1280.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><clipPath id='c'><circle cx='100' cy='100' r='96'/></clipPath></defs><g clip-path='url(%23c)'><rect width='200' height='200' fill='%23FFFFFF'/><path d='M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22 L 200 0 L 0 0 Z' fill='%230A1D33'/><path d='M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22' fill='none' stroke='%232E6FB7' stroke-width='9'/></g><circle cx='100' cy='100' r='96' fill='none' stroke='%230A1D33' stroke-width='12'/><circle cx='132' cy='128' r='15' fill='%23D9A73C'/></svg>">
+<link rel="preload" as="image" href="img/hero-800.webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="img/hero-1280.webp" media="(min-width:701px)">
 <style>
 :root{
   --ink:#0A1D33;
+  --ink-2:#122a45;
   --sky:#2E6FB7;
+  --gold:#D9A73C;
   --paper:#F4F7FA;
   --line:rgba(10,29,51,.12);
+  --wa:#25D366;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color:var(--ink);
   background:var(--paper);
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block}
+a{color:inherit}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:600px;
+  height:100svh;
   display:flex;
   flex-direction:column;
-  min-height:100vh;
+  justify-content:flex-end;
+  overflow:hidden;
+  background:var(--ink);
+  color:#fff;
+  isolation:isolate;
 }
-main{
-  flex:1;
+.hero__img{
+  position:absolute;
+  inset:0;
   width:100%;
-  max-width:760px;
-  margin:0 auto;
-  padding:6vh 24px 6vh;
+  height:100%;
+  object-fit:cover;
+  object-position:center 45%;
+  z-index:0;
 }
-.head{
+.hero__scrim{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    linear-gradient(to top, rgba(6,17,30,.92) 0%, rgba(6,17,30,.60) 30%, rgba(6,17,30,.12) 58%, rgba(6,17,30,.38) 100%);
+}
+.hero__head{
+  position:absolute;
+  z-index:2;
+  top:0;left:0;right:0;
   display:flex;
   align-items:center;
-  gap:14px;
-  margin:0 0 2.6rem;
+  gap:12px;
+  padding:22px clamp(18px,5vw,56px);
 }
-.head__mark,header.head>svg{width:46px;height:46px;flex:0 0 auto;display:block}
-.head__name{
-  font-size:1.42rem;
+.hero__mark{width:42px;height:42px;flex:0 0 auto}
+.hero__name{
+  font-size:1.24rem;
   font-weight:600;
   letter-spacing:-.01em;
   margin:0;
   line-height:1.1;
 }
-.head__name span{color:var(--sky);font-weight:400}
+.hero__name span{color:#8FC0F0;font-weight:400}
+.hero__body{
+  position:relative;
+  z-index:2;
+  padding:0 clamp(18px,5vw,56px) clamp(30px,7vh,72px);
+  max-width:1180px;
+  width:100%;
+  margin:0 auto;
+}
 .kicker{
-  font-size:.78rem;
+  font-size:.76rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#A9C9EA;
+  margin:0 0 1rem;
+  font-weight:600;
+}
+.hero h1{
+  font-size:clamp(2.5rem,7.2vw,4.6rem);
+  line-height:1.02;
+  letter-spacing:-.035em;
+  font-weight:700;
+  margin:0 0 1rem;
+  max-width:15ch;
+  text-wrap:balance;
+}
+.hero__lead{
+  font-size:clamp(1rem,2.3vw,1.22rem);
+  line-height:1.55;
+  color:rgba(255,255,255,.88);
+  margin:0 0 1.8rem;
+  max-width:38ch;
+}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:15px 26px;
+  border-radius:999px;
+  font-size:1rem;
+  font-weight:600;
+  text-decoration:none;
+  border:1.5px solid transparent;
+  transition:transform .15s ease, background-color .15s ease, border-color .15s ease;
+  min-height:52px;
+}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.btn--light{background:#fff;color:var(--ink)}
+.btn--light:hover{background:#EAF1F8}
+.btn--ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.55)}
+.btn--ghost:hover{background:rgba(255,255,255,.16)}
+.btn--wa{background:var(--wa);color:#06331a}
+.btn--wa:hover{background:#1fbe5b}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:#12314f}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(52px,8vw,96px) clamp(18px,5vw,56px)}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{
+  font-size:.74rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:600;
+  margin:0 0 .8rem;
+}
+.h2{
+  font-size:clamp(1.7rem,4.2vw,2.6rem);
+  line-height:1.08;
+  letter-spacing:-.025em;
+  font-weight:700;
+  margin:0 0 .7rem;
+  text-wrap:balance;
+}
+.sub{
+  font-size:1rem;
+  line-height:1.6;
+  margin:0 0 2.2rem;
+  max-width:52ch;
+}
+
+/* ---------- GALLERY ---------- */
+.gallery{background:var(--ink);color:#fff}
+.gallery .eyebrow{color:var(--gold)}
+.gallery .sub{color:rgba(255,255,255,.72)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.tile{
+  position:relative;
+  padding:0;
+  border:0;
+  background:#0d2036;
+  border-radius:6px;
+  overflow:hidden;
+  cursor:zoom-in;
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+}
+.tile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s ease;
+}
+@media (hover:hover){
+  .tile:hover img{transform:scale(1.04)}
+}
+.tile--wide{grid-column:span 2;grid-row:span 2}
+@media (min-width:700px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:14px}
+}
+@media (min-width:1040px){
+  .grid{grid-template-columns:repeat(4,1fr);gap:16px}
+}
+
+/* ---------- AIRCOMBO ---------- */
+.combo{background:var(--paper)}
+.combo__card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:clamp(24px,4vw,40px);
+  box-shadow:0 18px 40px -28px rgba(10,29,51,.45);
+  display:grid;
+  grid-template-columns:1fr;
+}
+@media (min-width:860px){
+  .combo__card{
+    grid-template-columns:1fr auto;
+    column-gap:clamp(32px,5vw,64px);
+    grid-template-areas:"name price" "what price" "note price" "cta price";
+    align-items:start;
+  }
+  .combo__name{grid-area:name}
+  .combo__what{grid-area:what}
+  .combo__note{grid-area:note}
+  .combo__cta{grid-area:cta;justify-self:start}
+  .combo__price{grid-area:price;align-self:center;padding-left:clamp(24px,4vw,56px);border-left:1px solid var(--line)}
+}
+.combo__name{
+  font-size:.76rem;
   letter-spacing:.18em;
   text-transform:uppercase;
   color:var(--sky);
-  margin:0 0 1.2rem;
-  font-weight:600;
-}
-h2.title{
-  font-size:clamp(1.7rem,4.6vw,2.5rem);
-  line-height:1.1;
-  letter-spacing:-.02em;
-  margin:0 0 1.1rem;
-  font-weight:600;
-}
-.lead{
-  font-size:clamp(1.02rem,2.3vw,1.2rem);
-  line-height:1.6;
-  color:rgba(10,29,51,.78);
-  margin:0 0 2.4rem;
-  max-width:44ch;
-}
-.pack{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:26px 26px 24px;
-  margin:0 0 2.4rem;
-}
-.pack__name{
-  font-size:.78rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--sky);
-  font-weight:600;
+  font-weight:700;
   margin:0 0 .9rem;
 }
-.pack__what{
-  font-size:1.08rem;
-  line-height:1.55;
-  margin:0 0 1.1rem;
+.combo__what{
+  font-size:clamp(1.1rem,2.6vw,1.4rem);
+  line-height:1.45;
+  margin:0 0 1.3rem;
+  max-width:32ch;
+  font-weight:500;
 }
-.pack__price{
+.combo__price{
   display:flex;
   align-items:baseline;
-  gap:.5rem;
-  margin:0 0 .5rem;
+  gap:.6rem;
+  margin:0 0 .8rem;
 }
-.pack__amount{
-  font-size:1.9rem;
-  font-weight:600;
-  letter-spacing:-.01em;
+.combo__amount{
+  font-size:clamp(2.4rem,6vw,4rem);
+  font-weight:700;
+  letter-spacing:-.035em;
+  line-height:1;
+  color:var(--ink);
+  white-space:nowrap;
 }
-.pack__note{
+.combo__note{
   font-size:.95rem;
   line-height:1.55;
-  color:rgba(10,29,51,.66);
-  margin:0;
+  color:rgba(10,29,51,.68);
+  margin:0 0 1.8rem;
+  max-width:46ch;
 }
-h3{
-  font-size:.78rem;
-  letter-spacing:.16em;
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--paper);padding-top:0}
+.contact__row{
+  border-top:1px solid var(--line);
+  padding-top:clamp(32px,5vw,52px);
+  display:grid;
+  gap:24px;
+}
+@media (min-width:760px){
+  .contact__row{grid-template-columns:1fr auto;align-items:center}
+}
+.contact__label{
+  font-size:.74rem;
+  letter-spacing:.2em;
   text-transform:uppercase;
   color:rgba(10,29,51,.55);
   font-weight:600;
-  margin:0 0 1rem;
+  margin:0 0 .5rem;
 }
-.contact{
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px 40px;
-  border-top:1px solid var(--line);
-  padding-top:1.8rem;
-}
-.contact__block{margin:0}
-.contact__label{
-  font-size:.8rem;
-  color:rgba(10,29,51,.55);
-  margin:0 0 .25rem;
-}
-.contact a{
-  color:var(--ink);
-  font-size:1.15rem;
-  font-weight:600;
+.contact__phone{
+  display:inline-block;
+  font-size:clamp(1.5rem,4vw,2rem);
+  font-weight:700;
+  letter-spacing:-.02em;
   text-decoration:none;
-  border-bottom:2px solid var(--sky);
+  color:var(--ink);
+  border-bottom:3px solid var(--gold);
   padding-bottom:2px;
+  margin:0 0 .4rem;
 }
+.contact__hint{font-size:.92rem;color:rgba(10,29,51,.6);margin:0}
+
+/* ---------- FOOTER ---------- */
 footer{
-  border-top:1px solid var(--line);
-  padding:22px 24px;
+  background:var(--ink);
+  color:rgba(255,255,255,.62);
+  padding:28px clamp(18px,5vw,56px);
   font-size:.82rem;
-  color:rgba(10,29,51,.55);
-  text-align:center;
+  line-height:1.6;
+}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:rgba(255,255,255,.85);text-decoration:none}
+.foot-note{max-width:52ch}
+
+/* ---------- LIGHTBOX ---------- */
+dialog.lb{
+  border:0;
+  padding:0;
+  background:transparent;
+  max-width:100vw;
+  max-height:100vh;
+  width:100%;
+  height:100%;
+  margin:0;
+}
+dialog.lb::backdrop{background:rgba(4,12,22,.94)}
+.lb__inner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  padding:14px;
+}
+.lb__img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:4px}
+.lb__close{
+  position:absolute;
+  top:10px;right:12px;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:0;
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  font-size:1.5rem;
+  line-height:1;
+  cursor:pointer;
 }
 </style>
 </head>
 <body>
-<main>
-  <header class="head">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Skyview Galicia"><defs><clipPath id="sky-c"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#sky-c)"><rect x="0" y="0" width="200" height="200" fill="#FFFFFF"/><path d="M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22 L 200 0 L 0 0 Z" fill="#0A1D33"/><path d="M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22" fill="none" stroke="#2E6FB7" stroke-width="9"/></g><circle cx="100" cy="100" r="96" fill="none" stroke="#0A1D33" stroke-width="12"/><circle cx="132" cy="128" r="15" fill="#D9A73C"/></svg>
-    <h1 class="head__name">Skyview <span>Galicia</span></h1>
-  </header>
 
-  <p class="kicker">Fotografía y vídeo aéreo · Galicia</p>
-  <h2 class="title">Vistas aéreas de todo tipo</h2>
-  <p class="lead">Las fotos y los vídeos te llegan directamente al WhatsApp.</p>
+<header class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/hero-800.webp" width="800" height="1000">
+    <img class="hero__img" src="img/hero-1280.webp" width="1280" height="720" alt="Vista aérea de un chalet rodeado de árboles en otoño" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero__scrim"></div>
 
-  <section class="pack">
-    <p class="pack__name">AirCombo</p>
-    <p class="pack__what">12 fotografías en alta resolución y un vídeo panorámico 360°.</p>
-    <p class="pack__price"><span class="pack__amount">60 €</span></p>
-    <p class="pack__note">Hasta 10 km de Pontevedra ciudad. A partir de 10 km, 0,50 € por cada km adicional.</p>
-  </section>
+  <div class="hero__head">
+    <svg class="hero__mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Skyview Galicia"><defs><clipPath id="sky-c"><circle cx="100" cy="100" r="96"/></clipPath></defs><g clip-path="url(#sky-c)"><rect x="0" y="0" width="200" height="200" fill="#FFFFFF"/><path d="M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22 L 200 0 L 0 0 Z" fill="#0A1D33"/><path d="M0 132 C 48 132, 62 104, 96 84 C 126 66, 150 44, 200 22" fill="none" stroke="#2E6FB7" stroke-width="9"/></g><circle cx="100" cy="100" r="96" fill="none" stroke="#0A1D33" stroke-width="12"/><circle cx="132" cy="128" r="15" fill="#D9A73C"/></svg>
+    <p class="hero__name">Skyview <span>Galicia</span></p>
+  </div>
 
-  <section>
-    <h3>Contacto</h3>
-    <div class="contact">
-      <div class="contact__block">
-        <p class="contact__label">WhatsApp y teléfono</p>
-        <a href="tel:+34607487202">607 487 202</a>
+  <div class="hero__body">
+    <p class="kicker">Fotografía y vídeo aéreo · Galicia</p>
+    <h1>Vistas aéreas de todo tipo</h1>
+    <p class="hero__lead">Casas, chalets y su entorno, vistos desde el aire. Las fotos y los vídeos te llegan directamente al WhatsApp.</p>
+    <div class="actions">
+      <a class="btn btn--wa" href="https://wa.me/34607487202?text=Hola%2C%20me%20interesa%20una%20sesi%C3%B3n%20a%C3%A9rea">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.9 1.2 3.2.9 3.7.9.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        WhatsApp 607 487 202
+      </a>
+      <a class="btn btn--ghost" href="#galeria">Ver fotos</a>
+    </div>
+  </div>
+</header>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <p class="eyebrow">Galería</p>
+    <h2 class="h2">Casas y chalets desde el aire</h2>
+    <p class="sub">Ejemplos de vistas aéreas de casas, chalets y entorno residencial. Toca una foto para verla más grande.</p>
+
+    <div class="grid">
+      <button class="tile tile--wide" data-full="img/casa-01.webp" aria-label="Ampliar foto: pueblo entre prados verdes">
+        <img src="img/casa-01.webp" width="900" height="675" alt="Vista aérea de un pueblo de casas con tejados rojos entre prados verdes" fetchpriority="high" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-02.webp" aria-label="Ampliar foto: chalet con jardín y piscina">
+        <img src="img/casa-02.webp" width="900" height="675" alt="Vista aérea de un chalet con jardín, piscina y zona de césped" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-03.webp" aria-label="Ampliar foto: casas entre viñedos y montes">
+        <img src="img/casa-03.webp" width="900" height="675" alt="Vista aérea de casas y viñedos en un valle de montaña al atardecer" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-04.webp" aria-label="Ampliar foto: vivienda moderna en el campo">
+        <img src="img/casa-04.webp" width="900" height="675" alt="Vista aérea de una vivienda moderna con jardín en el campo" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-05.webp" aria-label="Ampliar foto: dos casas con piscina entre árboles">
+        <img src="img/casa-05.webp" width="900" height="675" alt="Vista aérea de dos casas con piscina rodeadas de árboles" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-06.webp" aria-label="Ampliar foto: aldea con tejados rojos">
+        <img src="img/casa-06.webp" width="900" height="675" alt="Vista aérea de una aldea de tejados rojos rodeada de bosque" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-07.webp" aria-label="Ampliar foto: urbanización con jardines">
+        <img src="img/casa-07.webp" width="900" height="675" alt="Vista aérea de una urbanización de chalets con jardines y césped" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-08.webp" aria-label="Ampliar foto: casas dispersas en el campo">
+        <img src="img/casa-08.webp" width="900" height="675" alt="Vista aérea de casas dispersas en prados verdes de monte" loading="lazy" decoding="async">
+      </button>
+      <button class="tile" data-full="img/casa-09.webp" aria-label="Ampliar foto: finca con piscina en el campo">
+        <img src="img/casa-09.webp" width="900" height="675" alt="Vista aérea de una finca con piscina y árboles en el campo" loading="lazy" decoding="async">
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="combo" id="aircombo">
+  <div class="wrap">
+    <div class="combo__card">
+      <p class="combo__name">AirCombo</p>
+      <p class="combo__what">12 fotografías en alta resolución y un vídeo panorámico 360°.</p>
+      <p class="combo__price"><span class="combo__amount">60 €</span></p>
+      <p class="combo__note">Hasta 10 km de Pontevedra ciudad. A partir de 10 km, 0,50 € por cada km adicional.</p>
+      <a class="btn btn--ink combo__cta" href="https://wa.me/34607487202?text=Hola%2C%20quiero%20el%20AirCombo">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.9 1.2 3.2.9 3.7.9.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Pedir el AirCombo por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="contact__row">
+      <div>
+        <p class="contact__label">Contacto · WhatsApp y teléfono</p>
+        <a class="contact__phone" href="tel:+34607487202">607 487 202</a>
+        <p class="contact__hint">Escríbeme por WhatsApp y te cuento cómo lo hacemos.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--wa" href="https://wa.me/34607487202">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.9 1.2 3.2.9 3.7.9.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.4z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Abrir WhatsApp
+        </a>
       </div>
     </div>
-  </section>
-</main>
-<footer>Skyview Galicia · Marín, Pontevedra</footer>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Skyview Galicia · Marín, Pontevedra</span>
+    <span class="foot-note">Imágenes de muestra con licencia libre (Pexels) hasta sustituirlas por fotografías propias.</span>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb">
+  <div class="lb__inner">
+    <img class="lb__img" id="lbImg" alt="">
+  </div>
+  <button class="lb__close" id="lbClose" aria-label="Cerrar">×</button>
+</dialog>
+
+<script>
+(function(){
+  var dlg = document.getElementById('lb');
+  var big = document.getElementById('lbImg');
+  document.querySelectorAll('.tile').forEach(function(t){
+    t.addEventListener('click', function(){
+      var src = t.getAttribute('data-full');
+      var inner = t.querySelector('img');
+      big.src = src;
+      big.alt = inner ? inner.alt : '';
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else window.open(src, '_blank');
+    });
+  });
+  function close(){ if (dlg.open) dlg.close(); }
+  document.getElementById('lbClose').addEventListener('click', close);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target.classList.contains('lb__inner')) close(); });
+  dlg.addEventListener('close', function(){ big.removeAttribute('src'); });
+})();
+</script>
 </body>
 </html>
